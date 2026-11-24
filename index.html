@@ -224,7 +224,7 @@ else { su.addEventListener("click", function(e){ e.preventDefault(); alert("準�
     sl.textContent=!kk?"相場（売れた値段・円）":(kk.value==="used"?"相場（実際に売れた中古の値段・円）":"相場（新品の定価・最安値・円）");
     var k=document.querySelector('input[name=kind]:checked'), t;
     if(!k){ cur.textContent=""; document.getElementById("curkind").hidden=true; return; }
-    else if(k.value==="used") t="実際に売れた中古の値段・"+(jk.checked?"ジャンク・欠品あり（中古相場の5割・仮の目安）":"ジャンク・欠品なし（10割）");
+    else if(k.value==="used") t="実際に売れた中古の値段・"+(jk.checked?"欠品・不具合あり（中古相場の5割・仮の目安）":(document.getElementById("junkNo").checked?"欠品・不具合なし（中古相場の10割）":"付属品・欠品は未選択"));
     else{ var co=c.selectedOptions&&c.selectedOptions[0]; t="新品の定価・最安値・"+(c.value&&co?co.text.replace(/（.*$/,""):"状態は未選択"); }
     cur.textContent="この状態で調べた："+t;
     var ck=document.getElementById("curkind"), nm=k.value==="used"?"売れた中古の値段":"新品の定価・最安値";
