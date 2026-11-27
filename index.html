@@ -97,24 +97,28 @@ input[type=radio]{width:auto}[hidden]{display:none!important}
 
   <div id="condwrap" hidden>
     <label for="cond">手順2：品物の状態（新品の定価・最安値の何割で売れそうか）</label>
-    <select id="cond"><option value="" selected disabled>選んでください</option><option value="70">未使用に近い（相場の7割）</option><option value="40">使用感あり（相場の4割）</option><option value="20">ジャンク・難あり（相場の2割）</option><option value="100" disabled hidden>同じ状態の中古（10割）</option><option value="50" disabled hidden>ジャンク・欠品あり（中古相場の5割・仮）</option></select>
+    <select id="cond"><option value="" selected disabled>選んでください</option><option value="70">未使用に近い（相場の7割）</option><option value="40">使用感あり（相場の4割）</option><option value="20">ジャンク・難あり（相場の2割）</option><option value="100" disabled hidden>同じ状態の中古（10割）</option><option value="50" disabled hidden>欠品・不具合あり（中古相場の5割・仮）</option></select>
   </div>
-  <p id="usedNote" class="small" hidden>中古の売れた値段は、ジャンクでなければ割合をかけずそのまま（10割）で計算します。新品の値段を入れたなら <a href="#step1">手順1へ戻って</a>選び直してください（10割だと上限が高く出すぎます）。</p>
+  <p id="usedNote" class="small" hidden>中古の売れた値段は、欠品・不具合がなければ割合をかけずそのまま（10割）で計算します。新品の値段を入れたなら <a href="#step1">手順1へ戻って</a>選び直してください（10割だと上限が高く出すぎます）。</p>
+  <div id="resbox" style="margin:10px 0;padding:10px 12px;border:2px solid #2563eb;border-radius:10px">
+  <p id="curkind" style="margin:0 0 4px;font-weight:bold" hidden></p>
+  <p class="small" id="cur" style="margin:0 0 6px"></p>
+  <p style="margin:0">買取額の上限：<span class="result" id="out">―</span></p>
+  <p id="msg" role="status" style="font-size:1rem"></p>
+  </div>
 
+  <p class="small" style="margin:8px 0 0">手数料・送料・利益を変えると、上の青い枠の金額と、下の「いまの上限」が変わります。</p>
   <div class="row">
     <div><label for="fee">販売手数料（%）</label><input id="fee" type="text" inputmode="decimal" value="10"></div>
     <div><label for="ship">送料・梱包（円）</label><input id="ship" type="text" inputmode="numeric" value="750"></div>
     <div><label for="margin">残したい利益（売値の何%か）</label><input id="margin" type="text" inputmode="decimal" value="40"></div>
   </div>
+  <p id="out2" style="margin:8px 0 0;font-weight:bold" aria-hidden="true">いまの上限：―</p>
   <details style="margin-top:10px"><summary style="cursor:pointer;padding:8px 0">くわしい設定</summary>
   <label for="minp">最低でも手元に残したい額（円）＝利益の%が小さい品でも、これより下では買わない目安</label><input id="minp" type="text" inputmode="numeric" value="300">
   <label>売れるまでの見込み（遅い＝売れるまで時間がかかる品は上限を15%下げる）</label>
   <div id="waitbtns"><button type="button" class="waitbtn" data-drop="0" data-on="1">ふつう</button> <button type="button" class="waitbtn" data-drop="15">遅い</button></div>
   <p class="small">15%は目安で、売れる日数の保証ではありません。儲けの保証でもありません。</p></details>
-  <p id="curkind" style="margin:12px 0 0;font-weight:bold" hidden></p>
-  <p class="small" id="cur" style="margin:4px 0 0"></p>
-  <p>買取額の上限：<span class="result" id="out">―</span></p>
-  <p id="msg" role="status" style="font-size:1rem"></p>
   <button type="button" id="nextbtn" style="min-height:48px;width:100%;font-size:1.05rem;margin:8px 0">次の品へ</button>
   <a href="#step1" style="display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid #9ca3af;border-radius:10px;font-size:1rem;text-decoration:none;margin:0 0 8px">手順1へ戻る（調べた値段の種類を選び直す）</a>
   <p class="small">結果は目安です。傷・付属品の有無・相場の古さは、ご自身で確かめてから決めてください。</p>
@@ -136,7 +140,7 @@ input[type=radio]{width:auto}[hidden]{display:none!important}
   <h3 style="font-size:1rem;margin:0 0 4px">出品中の価格を相場にしてはいけないのですか？</h3>
   <p style="margin:0 0 12px">出品中の価格は「売りたい値段」で、まだ売れていません。実際に売れた価格より高く出やすいので、買取額の根拠には売れた価格を使うのが安全です。</p>
   <h3 style="font-size:1rem;margin:0 0 4px">計算式を教えてください。</h3>
-  <p style="margin:0 0 12px">売れる見込み ＝ 相場 × 状態の割合（新品7割・使用感あり4割・ジャンク2割が目安）。買取額の上限 ＝ 売れる見込み −（売れる見込み × 販売手数料）− 送料・梱包 −（売れる見込み × 残したい利益）。例：相場18,000円・新品に近い品・手数料10%・送料750円・利益40%なら、売れる見込み12,600円で、上限は5,550円です。</p>
+  <p style="margin:0 0 12px">売れる見込み ＝ 相場 × 状態の割合（新品の定価・最安値を入れたとき：新品に近い7割・使用感あり4割・ジャンク2割が目安。中古の売れた値段を入れたときは割合をかけずそのまま10割、欠品・不具合ありの品だけ5割〈仮の目安〉）。買取額の上限 ＝ 売れる見込み −（売れる見込み × 販売手数料）− 送料・梱包 −（売れる見込み × 残したい利益）。例：相場18,000円・新品に近い品・手数料10%・送料750円・利益40%なら、売れる見込み12,600円で、上限は5,550円です。</p>
   <h3 style="font-size:1rem;margin:0 0 4px">お金はかかりますか？</h3>
   <p style="margin:0">「1. 売れた値段をまとめて調べる」と「2. 買取額の上限を計算する」は無料で、登録もいりません。正式版で足す機能は月額制の予定です（金額は未定）。</p>
 </div>
@@ -302,6 +306,7 @@ else { su.addEventListener("click", function(e){ e.preventDefault(); alert("準�
 })();
 </script>
 <script src="recent.js?v=6.5"></script>
+<script>(function(){var o=document.getElementById("out"),o2=document.getElementById("out2"),bx=document.getElementById("resbox");if(!o||!o2)return;var last=o.textContent;function up(){var t=o.textContent;o2.textContent="いまの上限："+t;if(t!==last&&t!=="―"&&bx){bx.style.background="#fef9c3";setTimeout(function(){bx.style.background="";},1000);}last=t;}new MutationObserver(up).observe(o,{childList:true,characterData:true,subtree:true});up();})();</script>
 <script>if(location.hash==='#toggle-goatcounter'){try{if(localStorage.getItem('skipgc')==='t'){localStorage.removeItem('skipgc');alert('この端末の訪問を、また数えるようにしました')}else{localStorage.setItem('skipgc','t');alert('この端末の訪問は、今後数えません')}}catch(e){alert('この端末では設定できませんでした')}}</script>
 <script data-goatcounter="https://souba-check.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
