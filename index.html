@@ -84,11 +84,11 @@ input[type=radio]{width:auto}[hidden]{display:none!important}
 <div class="card">
   <p class="small" style="margin:0 0 6px"><b>手順1で調べた値段の種類を選び、相場を入れます。</b>手数料10%・送料750円・利益40%の初期値で上限が出ます（下で変えられます。Yahoo!フリマで売るなら手数料は5%に）。割合は運営の目安で、品物や売る場所で変わります。</p>
   <fieldset id="step1" style="border:0;padding:0;margin:0 0 8px"><legend class="small" style="padding:0"><b>手順1：調べた相場は、どちらの値段ですか。</b></legend>
-  <div class="kgrid"><label class="kb"><input type="radio" name="kind" id="kindUsed" value="used"><span>売れた中古の値段（メルカリ等の売り切れ値）</span></label>
-  <label class="kb"><input type="radio" name="kind" id="kindNew" value="new"><span>新品の定価・最安値</span></label></div>
+  <div class="kgrid"><label class="kb"><input type="radio" name="kind" id="kindUsed" value="used"><span>中古で売れた値段<br><small>メルカリ等の売り切れ</small></span></label>
+  <label class="kb"><input type="radio" name="kind" id="kindNew" value="new"><span>新品の値段<br><small>定価・最安値</small></span></label></div>
   <p id="prevkind" hidden style="margin:4px 0;padding:6px 8px;background:#fef3c7;border:1px solid #f59e0b;font-weight:bold">前回と同じ「<span id="prevname"></span>」を選んでいます。違うときは上のボタンを押し直してください。</p></fieldset>
 
-  <label for="sell" id="selllbl">相場（売れた値段・円）</label>
+  <label for="sell" id="selllbl">相場（円）</label>
   <input id="sell" type="text" inputmode="numeric" placeholder="例：18000">
 
   <fieldset id="junkwrap" style="border:0;padding:0;margin:8px 0" hidden><legend class="small" style="padding:0"><b>付属品・欠品・動作は？</b><br>手元の品に欠けや不具合があるかを選びます。例：箱なし・コントローラ欠品。</legend>
@@ -97,15 +97,18 @@ input[type=radio]{width:auto}[hidden]{display:none!important}
 
   <div id="condwrap" hidden>
     <label for="cond">手順2：品物の状態（新品の定価・最安値の何割で売れそうか）</label>
-    <select id="cond"><option value="" selected disabled>選んでください</option><option value="70">未使用に近い（相場の7割）</option><option value="40">使用感あり（相場の4割）</option><option value="20">ジャンク・難あり（相場の2割）</option><option value="100" disabled hidden>同じ状態の中古（10割）</option><option value="50" disabled hidden>欠品・不具合あり（中古相場の5割・仮）</option></select>
+    <select id="cond"><option value="" selected disabled>選んでください</option><option value="70">未使用に近い（相場の7割）</option><option value="40">使用感あり（相場の4割）</option><option value="20">ジャンク・難あり（欠品・不具合も含む・相場の2割）</option><option value="100" disabled hidden>同じ状態の中古（10割）</option><option value="50" disabled hidden>欠品・不具合あり（中古相場の5割・仮）</option></select>
+    <p class="small" style="margin:4px 0 0">新品の値段で計算するときは、欠品・不具合がある品も「ジャンク・難あり」を選びます。</p>
   </div>
-  <p id="usedNote" class="small" hidden>中古の売れた値段は、欠品・不具合がなければ割合をかけずそのまま（10割）で計算します。新品の値段を入れたなら <a href="#step1">手順1へ戻って</a>選び直してください（10割だと上限が高く出すぎます）。</p>
+  <p id="usedNote" class="small" hidden style="padding:6px 8px;background:#fef3c7;border:1px solid #f59e0b;font-weight:bold">中古で売れた値段は、欠品・不具合がなければ割合をかけずそのまま（10割）で計算します。新品の値段を入れたなら <a href="#step1">手順1へ戻って</a>選び直してください（10割だと上限が高く出すぎます）。</p>
   <div id="resbox" style="margin:10px 0;padding:10px 12px;border:2px solid #2563eb;border-radius:10px">
   <p id="curkind" style="margin:0 0 4px;font-weight:bold" hidden></p>
   <p class="small" id="cur" style="margin:0 0 6px"></p>
   <p style="margin:0">買取額の上限：<span class="result" id="out">―</span></p>
   <p id="msg" role="status" style="font-size:1rem"></p>
   </div>
+  <button type="button" id="nextbtn" style="min-height:48px;width:100%;font-size:1.05rem;margin:0 0 4px">次の品へ</button>
+  <p style="margin:8px 0;text-align:center"><a href="#step1" id="backstep1" style="display:inline-block;min-height:44px;line-height:44px;padding:0 14px;border:1px solid #9ca3af;border-radius:8px;font-size:1rem;text-decoration:none">↑ 手順1へ戻る（値段の種類を選び直す）</a></p>
 
   <p class="small" style="margin:8px 0 0">手数料・送料・利益を変えると、上の青い枠の金額と、下の「いまの上限」が変わります。</p>
   <div class="row">
@@ -119,8 +122,6 @@ input[type=radio]{width:auto}[hidden]{display:none!important}
   <label>売れるまでの見込み（遅い＝売れるまで時間がかかる品は上限を15%下げる）</label>
   <div id="waitbtns"><button type="button" class="waitbtn" data-drop="0" data-on="1">ふつう</button> <button type="button" class="waitbtn" data-drop="15">遅い</button></div>
   <p class="small">15%は目安で、売れる日数の保証ではありません。儲けの保証でもありません。</p></details>
-  <button type="button" id="nextbtn" style="min-height:48px;width:100%;font-size:1.05rem;margin:8px 0">次の品へ</button>
-  <a href="#step1" style="display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid #9ca3af;border-radius:10px;font-size:1rem;text-decoration:none;margin:0 0 8px">手順1へ戻る（調べた値段の種類を選び直す）</a>
   <p class="small">結果は目安です。傷・付属品の有無・相場の古さは、ご自身で確かめてから決めてください。</p>
   <p class="small">例：相場18,000円の品が使用感ありなら、売れる見込みは4割の7,200円。そこから手数料10%（720円）・送料750円・利益40%（2,880円）を引いて、上限は2,850円です。計算：売れる見込み（相場×状態の割合）−（売れる見込み×手数料）− 送料 −（売れる見込み×利益）。状態の割合は目安なので、品物に合わせて選んでください。手数料はメルカリが販売価格の10%（2026年10月時点）、ラクマ・ヤフオクは会員の種類や条件で変わります（おおむね10%前後・各社の公式の案内でご確認ください）。</p>
 </div>
@@ -139,8 +140,10 @@ input[type=radio]{width:auto}[hidden]{display:none!important}
   <p style="margin:0 0 12px">まず、その商品が実際にいくらで売れているか（メルカリ・ラクマの売り切れ、ヤフオクの落札）を調べます。そこから販売手数料・送料・梱包代と、残したい利益を引いた額が、買ってよい上限の目安です。このページの「1」と「2」で、その手順をまとめて行えます。</p>
   <h3 style="font-size:1rem;margin:0 0 4px">出品中の価格を相場にしてはいけないのですか？</h3>
   <p style="margin:0 0 12px">出品中の価格は「売りたい値段」で、まだ売れていません。実際に売れた価格より高く出やすいので、買取額の根拠には売れた価格を使うのが安全です。</p>
+  <h3 style="font-size:1rem;margin:0 0 4px">中古で売れた値段を入れたときは、なぜ10割（そのまま）なのですか？</h3>
+  <p style="margin:0 0 12px">中古で売れた値段は、すでに中古の状態で付いた値段なので、割合をかけずにそのまま使います。欠品・不具合がない品は、同じ状態の品の売れた値段を入れてください。欠品・不具合がある品は、同じ状態の品の売れた値段ではなく、きれいな品の売れた値段を入れてください。仮の目安として5割にします。傷・汚れの差は見ていないので、傷・汚れが多いときは上限を下げてください。</p>
   <h3 style="font-size:1rem;margin:0 0 4px">計算式を教えてください。</h3>
-  <p style="margin:0 0 12px">売れる見込み ＝ 相場 × 状態の割合（新品の定価・最安値を入れたとき：新品に近い7割・使用感あり4割・ジャンク2割が目安。中古の売れた値段を入れたときは割合をかけずそのまま10割、欠品・不具合ありの品だけ5割〈仮の目安〉）。買取額の上限 ＝ 売れる見込み −（売れる見込み × 販売手数料）− 送料・梱包 −（売れる見込み × 残したい利益）。例：相場18,000円・新品に近い品・手数料10%・送料750円・利益40%なら、売れる見込み12,600円で、上限は5,550円です。</p>
+  <p style="margin:0 0 12px">売れる見込み ＝ 相場 × 状態の割合（新品の定価・最安値を入れたとき：新品に近い7割・使用感あり4割・ジャンク・難あり2割が目安。中古で売れた値段を入れたときは割合をかけずそのまま10割、欠品・不具合ありの品だけ5割〈仮の目安〉）。買取額の上限 ＝ 売れる見込み −（売れる見込み × 販売手数料）− 送料・梱包 −（売れる見込み × 残したい利益）。例：相場18,000円・新品に近い品・手数料10%・送料750円・利益40%なら、売れる見込み12,600円で、上限は5,550円です。</p>
   <h3 style="font-size:1rem;margin:0 0 4px">お金はかかりますか？</h3>
   <p style="margin:0">「1. 売れた値段をまとめて調べる」と「2. 買取額の上限を計算する」は無料で、登録もいりません。正式版で足す機能は月額制の予定です（金額は未定）。</p>
 </div>
@@ -225,13 +228,13 @@ else { su.addEventListener("click", function(e){ e.preventDefault(); alert("準�
   var restored="";
   function showCur(){
     var kk=document.querySelector('input[name=kind]:checked');
-    sl.textContent=!kk?"相場（売れた値段・円）":(kk.value==="used"?"相場（実際に売れた中古の値段・円）":"相場（新品の定価・最安値・円）");
+    sl.textContent=!kk?"相場（円）":(kk.value==="used"?"相場（中古で売れた値段・円）":"相場（新品の定価・最安値・円）");
     var k=document.querySelector('input[name=kind]:checked'), t;
     if(!k){ cur.textContent=""; document.getElementById("curkind").hidden=true; return; }
-    else if(k.value==="used") t="実際に売れた中古の値段・"+(jk.checked?"欠品・不具合あり（中古相場の5割・仮の目安）":(document.getElementById("junkNo").checked?"欠品・不具合なし（中古相場の10割）":"付属品・欠品は未選択"));
+    else if(k.value==="used") t="中古で売れた値段・"+(jk.checked?"欠品・不具合あり（中古相場の5割・仮の目安）":(document.getElementById("junkNo").checked?"欠品・不具合なし（中古相場の10割）。傷・汚れの差は見ていません":"付属品・欠品は未選択"));
     else{ var co=c.selectedOptions&&c.selectedOptions[0]; t="新品の定価・最安値・"+(c.value&&co?co.text.replace(/（.*$/,""):"状態は未選択"); }
     cur.textContent="この状態で調べた："+t;
-    var ck=document.getElementById("curkind"), nm=k.value==="used"?"売れた中古の値段":"新品の定価・最安値";
+    var ck=document.getElementById("curkind"), nm=k.value==="used"?"中古で売れた値段":"新品の値段";
     ck.textContent=(restored===k.value?"前回のまま：":"今の選択：")+nm; ck.hidden=false;
   }
   var lastNew=""; // 新品側で選んでいた割合を覚える
@@ -289,7 +292,7 @@ else { su.addEventListener("click", function(e){ e.preventDefault(); alert("準�
     var sv=localStorage.getItem(KEY);
     if((sv==="used"||sv==="new") && !document.querySelector('input[name=kind]:checked')){
       document.getElementById(sv==="used"?"kindUsed":"kindNew").checked=true; pk.hidden=false; restored=sv;
-      document.getElementById("prevname").textContent=(sv==="used"?"売れた中古の値段":"新品の定価・最安値");
+      document.getElementById("prevname").textContent=(sv==="used"?"中古で売れた値段":"新品の値段");
     }
   }catch(e){}
   document.getElementById("nextbtn").addEventListener("click",function(){
@@ -299,13 +302,14 @@ else { su.addEventListener("click", function(e){ e.preventDefault(); alert("準�
     var wf=document.querySelector('#waitbtns .waitbtn[data-drop="0"]'); if(wf && !wf.hasAttribute("data-on")) wf.click();
     // 1段目は覚えたままにするが、毎回黄色の確認文を出して選び直しを促す
     var kk=document.querySelector('input[name=kind]:checked');
-    if(kk){ restored=kk.value; document.getElementById("prevname").textContent=(kk.value==="used"?"売れた中古の値段":"新品の定価・最安値"); pk.hidden=false; }
+    if(kk){ restored=kk.value; document.getElementById("prevname").textContent=(kk.value==="used"?"中古で売れた値段":"新品の値段"); pk.hidden=false; }
     render(); chk(); junkGuide(); s.scrollIntoView({behavior:"smooth",block:"center"}); s.focus();
   });
   render();
 })();
 </script>
 <script src="recent.js?v=6.5"></script>
+<script>(function(){var a=document.getElementById("backstep1"),s=document.getElementById("step1");if(!a||!s)return;a.addEventListener("click",function(){s.style.outline="3px solid #f59e0b";s.style.background="#fef9c3";setTimeout(function(){s.style.outline="";s.style.background=""},2000);});})();</script>
 <script>(function(){var o=document.getElementById("out"),o2=document.getElementById("out2"),bx=document.getElementById("resbox");if(!o||!o2)return;var last=o.textContent;function up(){var t=o.textContent;o2.textContent="いまの上限："+t;if(t!==last&&t!=="―"&&bx){bx.style.background="#fef9c3";setTimeout(function(){bx.style.background="";},1000);}last=t;}new MutationObserver(up).observe(o,{childList:true,characterData:true,subtree:true});up();})();</script>
 <script>if(location.hash==='#toggle-goatcounter'){try{if(localStorage.getItem('skipgc')==='t'){localStorage.removeItem('skipgc');alert('この端末の訪問を、また数えるようにしました')}else{localStorage.setItem('skipgc','t');alert('この端末の訪問は、今後数えません')}}catch(e){alert('この端末では設定できませんでした')}}</script>
 <script data-goatcounter="https://souba-check.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
